@@ -23,23 +23,30 @@ const SESSION_COOKIE = 'pc_session';
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 const IMAGE_PRESETS = {
+  windows: {
+    id: 'windows',
+    label: 'Windows Desktop (Default)',
+    image: null,
+    minRamGb: 4,
+    description: 'Default Windows workspace (uses Hyper-V / VirtualBox VM or isolated Windows user via RDP/RustDesk)'
+  },
   ubuntu: {
     id: 'ubuntu',
-    label: 'Ubuntu Desktop',
+    label: 'Ubuntu Desktop (Light option)',
     image: 'lscr.io/linuxserver/webtop:ubuntu-xfce',
     minRamGb: 1,
-    description: 'Balanced desktop for browsing, documents & coding'
+    description: 'Balanced Linux desktop for browsing, documents & coding'
   },
   alpine: {
     id: 'alpine',
-    label: 'Alpine Mini',
+    label: 'Alpine Mini (Ultra-light)',
     image: 'lscr.io/linuxserver/webtop:alpine-xfce',
     minRamGb: 0.5,
-    description: 'Fast, ultra-light desktop for lower-RAM hosts'
+    description: 'Fast, ultra-light Linux desktop for lower-RAM hosts'
   },
   debian: {
     id: 'debian',
-    label: 'Debian Desktop',
+    label: 'Debian Desktop (Light option)',
     image: 'lscr.io/linuxserver/webtop:debian-xfce',
     minRamGb: 1,
     description: 'Clean, dependable Linux workstation'
@@ -734,8 +741,8 @@ const server = http.createServer(async (req, res) => {
       const maxCpus = os.cpus().length;
       const maxRam = Math.max(1, Math.floor(os.totalmem() / 1024 ** 3) - 1);
       const cpus = Math.max(1, Math.min(maxCpus, Number(body.cpus) || 2));
-      const memoryGb = Math.max(1, Math.min(maxRam, Number(body.memoryGb) || 2));
-      const preset = IMAGE_PRESETS[body.preset] || IMAGE_PRESETS.ubuntu;
+      const memoryGb = Math.max(1, Math.min(maxRam, Number(body.memoryGb) || 4));
+      const preset = IMAGE_PRESETS[body.preset] || IMAGE_PRESETS.windows;
 
       const instances = loadInstances();
       const id = crypto.randomBytes(4).toString('hex');
@@ -745,8 +752,8 @@ const server = http.createServer(async (req, res) => {
       const volumeName = `${containerName}-data`;
       const docker = await checkDocker(true);
 
-      let mode = 'preview';
-      if (docker.running) {
+      let mode = preset.id === 'windows' ? 'windows' : 'preview';
+      if (preset.id !== 'windows' && preset.image && docker.running) {
         const dockerArgs = [
           'run', '-d',
           '--name', containerName,

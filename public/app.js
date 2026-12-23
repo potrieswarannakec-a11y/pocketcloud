@@ -135,7 +135,7 @@ function renderPcs(pcs) {
           <span class="chip">${pc.memoryGb} GB RAM</span>
           <span class="chip">Port ${pc.port}</span>
           <span class="pill pill-green">Private storage</span>
-          <span class="pill pill-blue">${pc.mode === 'docker' ? 'Live' : 'Preview'}</span>
+          <span class="pill pill-blue">${pc.mode === 'docker' ? 'Live' : (pc.mode === 'windows' ? 'Windows default' : 'Preview')}</span>
         </div>
 
         <div class="code-box">

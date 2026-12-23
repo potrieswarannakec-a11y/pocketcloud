@@ -141,7 +141,7 @@ function openSession(pc) {
       ? 'This workspace is stopped on the host.'
       : 'Connected in low-power mode so your phone stays cool.';
     assignedSpecs.textContent = `${pc.cpus} vCPU · ${pc.memoryGb} GB`;
-    assignedOs.textContent = pc.presetLabel || 'Linux Desktop';
+    assignedOs.textContent = pc.presetLabel || 'Windows Desktop (Default)';
     startCoolTelemetry();
   }
 }
