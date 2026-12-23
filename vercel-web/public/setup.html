@@ -4,8 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1a73e8" />
-  <title>Setup &amp; Upgrade Guide — PocketCloud</title>
+  <title>Easy Guide &amp; Animated Video — PocketCloud</title>
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/png" href="/icon-192.png" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
 </head>
@@ -34,87 +35,226 @@
 
   <main class="section">
     <div class="container-narrow">
-      <div style="margin-bottom: 28px;">
-        <span class="split-label label-blue">Documentation · v1.0</span>
-        <h1 style="font-size: clamp(26px, 4vw, 36px); font-weight: 600; letter-spacing: -0.025em; margin-bottom: 8px;">Setup &amp; upgrade guide</h1>
-        <p style="font-size: 15.5px; color: var(--text-secondary);">Start simple with one Windows laptop today, then upgrade cleanly to HTTPS, real emails, cloud databases, and Google Play whenever you're ready.</p>
+      <div style="text-align: center; margin-bottom: 28px;">
+        <span class="split-label label-blue">Easy Guide · Watch in 30 Seconds</span>
+        <h1 style="font-size: clamp(26px, 4vw, 36px); font-weight: 600; letter-spacing: -0.025em; margin-bottom: 8px;">How to use PocketCloud</h1>
+        <p style="font-size: 15.5px; color: var(--text-secondary); max-width: 560px; margin: 0 auto;">Watch this short animated video — no technical skills needed.</p>
       </div>
 
-      <article class="stage-card">
-        <div class="stage-head">
-          <span class="stage-title">Stage 1 · Run your Windows Host Agent</span>
-          <span class="split-label label-green" style="margin-bottom: 0;">Ready now</span>
-        </div>
-        <p>Your laptop shares only CPU and memory. Every workspace runs inside its own isolated storage volume.</p>
-        <ol>
-          <li>Install <strong>Node.js 20+</strong> and clone or download <a href="https://github.com/potrieswarannakec-a11y/pocketcloud" target="_blank" rel="noopener">PocketCloud from GitHub</a>.</li>
-          <li>Double-click <code>start.bat</code> (or <code>PocketCloud-App.bat</code> for a standalone window).</li>
-          <li>Open <code>http://localhost:8080/login</code> and create your first account — it automatically becomes <strong>Host Admin</strong>.</li>
-          <li>Install <strong>Docker Desktop</strong> (with WSL 2) so workspaces launch real isolated Linux desktops.</li>
-        </ol>
-      </article>
+      <!-- Interactive 5-Scene Animated Walkthrough Video -->
+      <section class="video-player" aria-label="Animated setup walkthrough">
+        <div class="video-stage">
+          <!-- Scene 1 -->
+          <div class="video-scene active" aria-hidden="false">
+            <span class="scene-tag">Part 1 of 5</span>
+            <div class="scene-visual">
+              <svg viewBox="0 0 380 140" fill="none" aria-hidden="true">
+                <!-- Laptop -->
+                <rect class="anim-pop" x="30" y="34" width="110" height="68" rx="8" fill="#ffffff" stroke="#1a73e8" stroke-width="3"/>
+                <rect x="40" y="44" width="90" height="48" rx="4" fill="#e8f0fe"/>
+                <path d="M18 106h134l-6 10H24l-6-10z" fill="#1a73e8"/>
+                <circle class="anim-pulse" cx="85" cy="68" r="10" fill="#1a73e8"/>
+                <!-- Signal lines -->
+                <path class="anim-dash" d="M148 56 C195 36, 225 36, 266 44" stroke="#1a73e8" stroke-width="3" stroke-linecap="round"/>
+                <path class="anim-dash" d="M148 78 C195 98, 225 98, 266 96" stroke="#34a853" stroke-width="3" stroke-linecap="round"/>
+                <!-- Phone 1 -->
+                <rect class="anim-float" x="274" y="18" width="44" height="70" rx="9" fill="#ffffff" stroke="#1a73e8" stroke-width="3"/>
+                <rect x="281" y="28" width="30" height="46" rx="4" fill="#e8f0fe"/>
+                <!-- Phone 2 -->
+                <rect class="anim-pop-delay" x="328" y="48" width="44" height="70" rx="9" fill="#ffffff" stroke="#34a853" stroke-width="3"/>
+                <rect x="335" y="58" width="30" height="46" rx="4" fill="#e6f4ea"/>
+              </svg>
+            </div>
+            <div class="scene-title">Your laptop powers your phones</div>
+            <div class="scene-caption">One laptop shares its speed so old Android phones feel like real computers.</div>
+          </div>
 
-      <article class="stage-card">
-        <div class="stage-head">
-          <span class="stage-title">Stage 2 · Connect over the internet (no VPN)</span>
-          <span class="split-label label-blue" style="margin-bottom: 0;">Recommended</span>
+          <!-- Scene 2 -->
+          <div class="video-scene" aria-hidden="true">
+            <span class="scene-tag">Part 2 of 5</span>
+            <div class="scene-visual">
+              <svg viewBox="0 0 380 140" fill="none" aria-hidden="true">
+                <!-- App window -->
+                <rect class="anim-pop" x="85" y="20" width="210" height="102" rx="12" fill="#ffffff" stroke="#dadce0" stroke-width="2.5"/>
+                <rect x="85" y="20" width="210" height="26" rx="12" fill="#f1f3f4"/>
+                <circle cx="104" cy="33" r="4" fill="#ea4335"/>
+                <circle cx="118" cy="33" r="4" fill="#fbbc04"/>
+                <circle cx="132" cy="33" r="4" fill="#34a853"/>
+                <!-- start.bat button -->
+                <rect class="anim-pulse" x="128" y="60" width="124" height="36" rx="18" fill="#1a73e8"/>
+                <text x="190" y="83" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="14" font-weight="600">start.bat</text>
+                <!-- Green check badge -->
+                <circle class="anim-pop-delay" cx="288" cy="24" r="16" fill="#34a853"/>
+                <path class="anim-pop-delay" d="M281 24l5 5 10-11" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="scene-title">Turn on PocketCloud on your laptop</div>
+            <div class="scene-caption">Download the folder, double-click <strong>start.bat</strong>, and make your own login password.</div>
+          </div>
+
+          <!-- Scene 3 -->
+          <div class="video-scene" aria-hidden="true">
+            <span class="scene-tag">Part 3 of 5</span>
+            <div class="scene-visual">
+              <svg viewBox="0 0 380 140" fill="none" aria-hidden="true">
+                <!-- Your laptop locked box -->
+                <rect class="anim-pop" x="30" y="28" width="96" height="86" rx="12" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2.5"/>
+                <rect x="64" y="54" width="28" height="22" rx="4" fill="#1a73e8"/>
+                <path d="M70 54v-6a8 8 0 0 1 16 0v6" stroke="#1a73e8" stroke-width="3" fill="none"/>
+                <text x="78" y="96" text-anchor="middle" fill="#1557b0" font-family="Segoe UI, sans-serif" font-size="11" font-weight="600">Your Files</text>
+                <!-- Wall -->
+                <line x1="146" y1="18" x2="146" y2="124" stroke="#dadce0" stroke-width="3" stroke-dasharray="6 6"/>
+                <!-- Phone 1 box -->
+                <rect class="anim-pop-delay" x="166" y="28" width="88" height="86" rx="12" fill="#e6f4ea" stroke="#34a853" stroke-width="2.5"/>
+                <text x="210" y="68" text-anchor="middle" fill="#137333" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">Phone 1</text>
+                <text x="210" y="88" text-anchor="middle" fill="#137333" font-family="Segoe UI, sans-serif" font-size="11">Own box</text>
+                <!-- Phone 2 box -->
+                <rect class="anim-pop-delay" x="268" y="28" width="88" height="86" rx="12" fill="#fef7e0" stroke="#f9ab00" stroke-width="2.5"/>
+                <text x="312" y="68" text-anchor="middle" fill="#b06000" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">Phone 2</text>
+                <text x="312" y="88" text-anchor="middle" fill="#b06000" font-family="Segoe UI, sans-serif" font-size="11">Own box</text>
+              </svg>
+            </div>
+            <div class="scene-title">Your photos &amp; files stay safe</div>
+            <div class="scene-caption">Nobody can open your laptop files. Every phone gets its own separate private box.</div>
+          </div>
+
+          <!-- Scene 4 -->
+          <div class="video-scene" aria-hidden="true">
+            <span class="scene-tag">Part 4 of 5</span>
+            <div class="scene-visual">
+              <svg viewBox="0 0 380 140" fill="none" aria-hidden="true">
+                <!-- Code card -->
+                <rect class="anim-pop" x="64" y="28" width="252" height="84" rx="16" fill="#ffffff" stroke="#1a73e8" stroke-width="3"/>
+                <text x="190" y="56" text-anchor="middle" fill="#5f6368" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600">YOUR SAFE CODE</text>
+                <text class="anim-pulse" x="190" y="92" text-anchor="middle" fill="#1a73e8" font-family="Consolas, monospace" font-size="30" font-weight="700" letter-spacing="6">ABC123</text>
+                <!-- No VPN pill -->
+                <rect class="anim-pop-delay" x="128" y="102" width="124" height="24" rx="12" fill="#34a853"/>
+                <text x="190" y="118" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="600">No VPN Needed</text>
+              </svg>
+            </div>
+            <div class="scene-title">Get your link and 6-letter code</div>
+            <div class="scene-caption">Your dashboard gives you a short code like <strong>ABC123</strong>. Share only with people you trust.</div>
+          </div>
+
+          <!-- Scene 5 -->
+          <div class="video-scene" aria-hidden="true">
+            <span class="scene-tag">Part 5 of 5</span>
+            <div class="scene-visual">
+              <svg viewBox="0 0 380 140" fill="none" aria-hidden="true">
+                <rect class="anim-pop" x="120" y="12" width="140" height="116" rx="16" fill="#ffffff" stroke="#1a73e8" stroke-width="3"/>
+                <rect x="132" y="26" width="116" height="88" rx="8" fill="#e8f0fe"/>
+                <rect x="142" y="38" width="44" height="30" rx="5" fill="#1a73e8"/>
+                <rect x="194" y="38" width="44" height="30" rx="5" fill="#34a853"/>
+                <rect x="142" y="76" width="96" height="26" rx="5" fill="#ffffff"/>
+                <circle class="anim-pulse" cx="262" cy="24" r="17" fill="#34a853"/>
+                <path d="M254 24l6 6 11-12" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="scene-title">Open it on your phone — Done!</div>
+            <div class="scene-caption">Go to <strong>Connect</strong> on your Android phone, enter your code, and enjoy your workspace.</div>
+          </div>
         </div>
-        <p>Avoid always-on VPN apps on mobile devices — they drain battery and warm up phones. Use a free <strong>Cloudflare Tunnel</strong> on your Windows host instead:</p>
-        <div class="code-wrap">
-          <pre><code id="cfInstall">winget install --id Cloudflare.cloudflared
+
+        <div id="progressTrack" class="video-progress-track" title="Click to jump">
+          <div id="progressFill" class="video-progress-fill"></div>
+        </div>
+
+        <div class="video-controls">
+          <div class="video-btn-group">
+            <button id="prevBtn" class="btn btn-sm" type="button">Back</button>
+            <button id="playPauseBtn" class="btn btn-primary btn-sm" type="button">Pause</button>
+            <button id="nextBtn" class="btn btn-sm" type="button">Next</button>
+          </div>
+          <div class="video-dots" aria-label="Jump to part">
+            <button class="video-dot active" type="button" aria-label="Part 1"></button>
+            <button class="video-dot" type="button" aria-label="Part 2"></button>
+            <button class="video-dot" type="button" aria-label="Part 3"></button>
+            <button class="video-dot" type="button" aria-label="Part 4"></button>
+            <button class="video-dot" type="button" aria-label="Part 5"></button>
+          </div>
+          <span id="videoTime" class="video-time">0:00 / 0:30</span>
+        </div>
+      </section>
+
+      <!-- Super Simple 3 Steps -->
+      <div style="margin-bottom: 16px;">
+        <h2 style="font-size: 22px; font-weight: 600; margin-bottom: 4px;">Simple 3-step setup</h2>
+        <p style="font-size: 14.5px; color: var(--text-secondary);">Just follow these 3 boxes from left to right.</p>
+      </div>
+
+      <section class="easy-grid">
+        <article class="easy-card">
+          <span class="easy-num">1</span>
+          <h3>Start on laptop</h3>
+          <p>Download PocketCloud from GitHub and double-click <code>start.bat</code>. Sign up at <code>http://localhost:8080</code>.</p>
+          <a class="btn btn-sm" href="https://github.com/potrieswarannakec-a11y/pocketcloud" target="_blank" rel="noopener" style="margin-top: auto;">Download</a>
+        </article>
+
+        <article class="easy-card">
+          <span class="easy-num">2</span>
+          <h3>Make a box</h3>
+          <p>Click <strong>New workspace</strong> on your laptop screen. PocketCloud gives you a <strong>6-letter code</strong> (example: <code>ABC123</code>).</p>
+          <span class="split-label label-green" style="margin-top: auto; margin-bottom: 0;">Your files stay locked</span>
+        </article>
+
+        <article class="easy-card">
+          <span class="easy-num">3</span>
+          <h3>Open on phone</h3>
+          <p>Open <strong>Connect</strong> on your Android phone, enter your laptop link + 6-letter code, and tap <strong>Open</strong>.</p>
+          <a class="btn btn-primary btn-sm" href="/connect" style="margin-top: auto;">Go to Connect</a>
+        </article>
+      </section>
+
+      <!-- Common Questions -->
+      <div style="margin-bottom: 14px;">
+        <h2 style="font-size: 20px; font-weight: 600;">Quick questions</h2>
+      </div>
+
+      <details class="clean-details">
+        <summary>Can people see my laptop photos or files?</summary>
+        <div class="details-body"><strong>No.</strong> PocketCloud never shares your Windows folders. Each phone only sees its own empty private box.</div>
+      </details>
+
+      <details class="clean-details">
+        <summary>Do I need a VPN app on my phone?</summary>
+        <div class="details-body"><strong>No.</strong> VPN apps drain battery and make phones hot. On the same home Wi-Fi it works directly with no VPN. For outside internet access, use the free Cloudflare Tunnel command in the Advanced section below.</div>
+      </details>
+
+      <details class="clean-details">
+        <summary>Can I put PocketCloud on my phone home screen like an app?</summary>
+        <div class="details-body">Yes! Open the <a href="/connect">Connect</a> page in Chrome on Android and tap <strong>Install app</strong> (or Chrome menu <strong>⋮ → Add to Home screen</strong>).</div>
+      </details>
+
+      <!-- Collapsible Advanced Upgrades (keeps page super clean for beginners) -->
+      <details class="clean-details" style="margin-top: 24px; background: var(--bg-subtle);">
+        <summary>Advanced upgrades (for developers &amp; later growth)</summary>
+        <div class="details-body">
+          <p style="margin-bottom: 10px;"><strong>1. Use outside your home Wi-Fi (free HTTPS, no VPN):</strong></p>
+          <div class="code-wrap">
+            <pre><code id="cfInstall">winget install --id Cloudflare.cloudflared
 cloudflared tunnel --url http://localhost:8080</code></pre>
-          <button class="copy-code-btn" type="button" data-copy-target="cfInstall">Copy</button>
-        </div>
-        <ol>
-          <li>Copy the generated <code>https://*.trycloudflare.com</code> address.</li>
-          <li>Paste it into the <a href="/connect">Connect &amp; Host</a> page on any Android phone (Wi-Fi or 4G/5G).</li>
-        </ol>
-      </article>
+            <button class="copy-code-btn" type="button" data-copy-target="cfInstall">Copy</button>
+          </div>
 
-      <article class="stage-card">
-        <div class="stage-head">
-          <span class="stage-title">Stage 3 · Enable real email OTP verification</span>
-          <span class="split-label label-blue" style="margin-bottom: 0;">Optional</span>
-        </div>
-        <p>PocketCloud already hashes 6-digit codes with 10-minute expiry, 5-attempt limits, and 30-second cooldowns. Add a free <strong>Resend</strong> API key to send real inbox emails:</p>
-        <div class="code-wrap">
-          <pre><code id="resendEnv">$env:RESEND_API_KEY="re_your_api_key"
+          <p style="margin: 14px 0 6px;"><strong>2. Real Linux desktops inside the browser:</strong> Install <strong>Docker Desktop for Windows</strong> (with WSL 2) and restart PocketCloud.</p>
+
+          <p style="margin: 14px 0 6px;"><strong>3. Real email verification codes (Resend):</strong></p>
+          <div class="code-wrap">
+            <pre><code id="resendEnv">$env:RESEND_API_KEY="re_your_api_key"
 $env:FROM_EMAIL="PocketCloud &lt;verify@yourdomain.com&gt;"
 node server.js</code></pre>
-          <button class="copy-code-btn" type="button" data-copy-target="resendEnv">Copy</button>
-        </div>
-        <div class="notice">Keep API keys private in environment variables — never commit them to GitHub.</div>
-      </article>
+            <button class="copy-code-btn" type="button" data-copy-target="resendEnv">Copy</button>
+          </div>
 
-      <article class="stage-card">
-        <div class="stage-head">
-          <span class="stage-title">Stage 4 · Scale to multiple hosts &amp; cloud DB</span>
-          <span class="split-label label-amber" style="margin-bottom: 0;">Future</span>
+          <p style="margin: 14px 0 6px;"><strong>4. Future growth:</strong> Move local JSON data to <strong>Neon Postgres + Upstash Redis</strong>, add WebRTC streaming, and wrap the HTTPS portal with <strong>Capacitor</strong> to publish a signed <code>.aab</code> on Google Play Store.</p>
         </div>
-        <ul>
-          <li>Upgrade local JSON storage to <strong>Neon Postgres</strong> and <strong>Upstash Redis</strong> for multi-host registries, sessions, and distributed OTP rate limiting.</li>
-          <li>Add WebRTC or Sunshine/Moonlight streaming if you want 60 FPS video or gaming support.</li>
-          <li>Keep <code>/api/health</code> versioned so web and mobile clients stay compatible across updates.</li>
-        </ul>
-      </article>
-
-      <article class="stage-card">
-        <div class="stage-head">
-          <span class="stage-title">Stage 5 · Publish on Google Play Store</span>
-          <span class="split-label label-amber" style="margin-bottom: 0;">Future</span>
-        </div>
-        <ol>
-          <li>Connect a custom <code>https://</code> domain to Vercel and your host tunnel.</li>
-          <li>Wrap the HTTPS web portal with <strong>Capacitor</strong> in Android Studio to generate a signed <code>.aab</code> bundle.</li>
-          <li>Submit with your <code>512×512</code> icon and built-in <a href="/privacy">Privacy Policy</a> URL.</li>
-        </ol>
-      </article>
+      </details>
     </div>
   </main>
 
   <footer class="footer">
     <div class="footer-inner">
-      <span>PocketCloud Docs · v1.0</span>
+      <span>PocketCloud · Easy Guide</span>
       <div class="footer-links">
         <a href="/">Overview</a>
         <a href="/connect">Connect &amp; Host</a>
@@ -123,20 +263,11 @@ node server.js</code></pre>
     </div>
   </footer>
 
+  <script src="/setup.js"></script>
   <script>
-    document.querySelectorAll('button[data-copy-target]').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const el = document.getElementById(btn.dataset.copyTarget);
-        if (!el) return;
-        try {
-          await navigator.clipboard.writeText(el.textContent.trim());
-          btn.textContent = 'Copied';
-          setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
-        } catch {
-          btn.textContent = 'Select text';
-        }
-      });
-    });
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
   </script>
 </body>
 </html>

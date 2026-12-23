@@ -761,3 +761,309 @@ pre code {
     padding: 20px;
   }
 }
+
+/* Interactive Animated Tutorial Video Player */
+.video-player {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 36px;
+}
+
+.video-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  min-height: 250px;
+  background: linear-gradient(180deg, #f8fbff 0%, #eef4fd 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px 18px;
+  overflow: hidden;
+}
+
+.video-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 22px 24px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.video-scene.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.scene-tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--blue);
+  background: #ffffff;
+  border: 1px solid #d2e3fc;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 12px;
+}
+
+.scene-visual {
+  width: 100%;
+  max-width: 440px;
+  height: 150px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scene-visual svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.scene-title {
+  font-size: clamp(18px, 2.8vw, 23px);
+  font-weight: 650;
+  color: var(--text);
+  margin-bottom: 4px;
+  letter-spacing: -0.02em;
+}
+
+.scene-caption {
+  font-size: clamp(13.5px, 1.8vw, 15.5px);
+  color: var(--text-secondary);
+  max-width: 520px;
+}
+
+.video-scene.active .anim-pulse {
+  animation: softPulse 1.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.video-scene.active .anim-pop {
+  animation: popIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.video-scene.active .anim-pop-delay {
+  animation: popIn 0.55s 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.video-scene.active .anim-float {
+  animation: gentleFloat 2.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.video-scene.active .anim-dash {
+  stroke-dasharray: 8 8;
+  animation: dashMove 1.4s linear infinite;
+}
+
+@keyframes softPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.06); opacity: 0.9; }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.84) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes dashMove {
+  from { stroke-dashoffset: 32; }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-scene.active .anim-pulse,
+  .video-scene.active .anim-pop,
+  .video-scene.active .anim-pop-delay,
+  .video-scene.active .anim-float,
+  .video-scene.active .anim-dash {
+    animation: none;
+  }
+}
+
+.video-progress-track {
+  width: 100%;
+  height: 5px;
+  background: var(--border-light);
+  cursor: pointer;
+}
+
+.video-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--blue);
+  transition: width 0.12s linear;
+}
+
+.video-controls {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--surface);
+  flex-wrap: wrap;
+}
+
+.video-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.video-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.video-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: none;
+  background: var(--border);
+  cursor: pointer;
+  padding: 0;
+  transition: width 0.18s ease, background-color 0.18s ease;
+}
+
+.video-dot.active {
+  width: 22px;
+  border-radius: 999px;
+  background: var(--blue);
+}
+
+.video-time {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.easy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.easy-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.easy-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.easy-card h3 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.easy-card p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+details.clean-details {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  margin-bottom: 12px;
+}
+
+details.clean-details summary {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+details.clean-details summary::-webkit-details-marker {
+  display: none;
+}
+
+details.clean-details summary::after {
+  content: "+";
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--blue);
+  flex-shrink: 0;
+}
+
+details.clean-details[open] summary::after {
+  content: "−";
+}
+
+details.clean-details .details-body {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-light);
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 900px) {
+  .easy-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .video-stage {
+    aspect-ratio: auto;
+    min-height: 310px;
+  }
+  .scene-visual {
+    height: 125px;
+  }
+}
