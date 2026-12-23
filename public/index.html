@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f1115" />
+  <title>PocketCloud — Host Dashboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a class="pc-logo" href="/">
+          <svg class="pc-logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <rect class="logo-layer-back" x="6" y="25" width="36" height="14" rx="5" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+            <rect class="logo-layer-mid" x="10" y="16" width="28" height="14" rx="5" fill="#1d4ed8"/>
+            <rect class="logo-layer-front" x="14" y="8" width="20" height="12" rx="4" fill="#60a5fa"/>
+          </svg>
+          <div>
+            <div class="pc-logo-text">PocketCloud</div>
+            <div class="host-meta" id="hostSubtitle">Loading host…</div>
+          </div>
+        </a>
+      </div>
+      <div class="topbar-actions">
+        <span class="user-pill" id="userBadge">Admin</span>
+        <a href="/client" class="btn btn-sm">Client view</a>
+        <button id="openModalBtn" class="btn btn-primary btn-sm">New workspace</button>
+        <button id="logoutBtn" class="btn btn-sm">Sign out</button>
+      </div>
+    </header>
+
+    <div id="dockerBanner" class="notice">
+      <span>Checking container engine…</span>
+    </div>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">CPU usage</div>
+        <div class="stat-value" id="cpuUsage">--%</div>
+        <div class="stat-sub" id="cpuMeta">-- cores</div>
+        <div class="meter"><div class="meter-fill" id="cpuBar" style="width: 0%"></div></div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Memory usage</div>
+        <div class="stat-value" id="ramUsage">--%</div>
+        <div class="stat-sub" id="ramMeta">-- / -- GB</div>
+        <div class="meter"><div class="meter-fill" id="ramBar" style="width: 0%"></div></div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Workspaces</div>
+        <div class="stat-value" id="pcCount">0</div>
+        <div class="stat-sub" id="pcMeta">0 running</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Host address</div>
+        <div class="stat-value" style="font-size: 16px;" id="connectIp">--</div>
+        <div class="stat-sub" id="connectMeta">Direct browser access (no VPN needed)</div>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>Workspaces</h2>
+      <button id="refreshBtn" class="btn btn-sm">Refresh</button>
+    </div>
+
+    <section id="pcsGrid" class="pcs-grid"></section>
+
+    <div id="emptyState" class="empty-state" style="display: none;">
+      <h3>No workspaces yet</h3>
+      <p>Create an isolated workspace with dedicated CPU, memory, and private storage. Your personal laptop files are never shared.</p>
+      <button id="emptyCreateBtn" class="btn btn-primary">New workspace</button>
+    </div>
+
+    <footer class="page-footer">
+      <span>PocketCloud — Share compute, not your personal files.</span>
+      <span><a href="/privacy">Privacy Policy</a></span>
+    </footer>
+  </div>
+
+  <!-- Create Workspace Modal -->
+  <div id="createModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h3>New workspace</h3>
+      <p class="modal-sub">Each workspace gets its own private storage volume and pairing code.</p>
+      <form id="createForm">
+        <div class="field">
+          <label for="pcName">Workspace name</label>
+          <input id="pcName" type="text" placeholder="e.g. Phone 1" maxlength="32" required />
+        </div>
+
+        <div class="field">
+          <label for="pcPreset">Desktop system</label>
+          <select id="pcPreset">
+            <option value="ubuntu">Ubuntu Desktop</option>
+            <option value="alpine">Alpine Mini (lighter)</option>
+            <option value="debian">Debian Desktop</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="pcCpus">CPU limit <span id="cpusVal">2 cores</span></label>
+          <input id="pcCpus" type="range" min="1" max="4" step="1" value="2" />
+        </div>
+
+        <div class="field">
+          <label for="pcRam">Memory limit <span id="ramVal">2 GB</span></label>
+          <input id="pcRam" type="range" min="1" max="8" step="1" value="2" />
+        </div>
+
+        <div id="createError" class="error-msg"></div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancelModalBtn" class="btn">Cancel</button>
+          <button type="submit" id="submitCreateBtn" class="btn btn-primary">Create</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>

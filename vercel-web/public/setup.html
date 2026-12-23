@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f1115" />
+  <title>Setup &amp; Upgrade Guide — PocketCloud</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" type="image/png" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+</head>
+<body>
+  <div class="container container-narrow">
+    <nav class="nav">
+      <a class="pc-logo" href="/">
+        <svg class="pc-logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect class="logo-layer-back" x="6" y="25" width="36" height="14" rx="5" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+          <rect class="logo-layer-mid" x="10" y="16" width="28" height="14" rx="5" fill="#1d4ed8"/>
+          <rect class="logo-layer-front" x="14" y="8" width="20" height="12" rx="4" fill="#60a5fa"/>
+        </svg>
+        <span class="pc-logo-text">PocketCloud</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="/">Overview</a>
+        <a class="nav-link" href="/connect">Connect</a>
+        <a class="nav-link active" href="/setup">Setup &amp; Upgrades</a>
+        <a class="nav-link" href="/privacy">Privacy</a>
+      </div>
+    </nav>
+
+    <main>
+      <h1 style="font-size: 26px; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 6px;">Setup &amp; upgrade guide</h1>
+      <p style="font-size: 14.5px; color: var(--text-secondary); margin-bottom: 24px;">Step-by-step instructions designed so you can start simple today and upgrade cleanly later without rebuilding from scratch.</p>
+
+      <article class="stage-card">
+        <div class="stage-head">
+          <span class="stage-title">Stage 1 · Run your Windows Host Agent</span>
+          <span class="pill pill-green">Ready now</span>
+        </div>
+        <p>Your Windows laptop does the computing and isolates each client in its own storage volume.</p>
+        <ol>
+          <li>Make sure <strong>Node.js 20+</strong> is installed on your Windows laptop.</li>
+          <li>Double-click <code>start.bat</code> (or <code>PocketCloud-App.bat</code>) inside your PocketCloud folder.</li>
+          <li>Create your first account at <code>http://localhost:8080/login</code> — the first user automatically becomes <strong>Host Admin</strong>.</li>
+          <li>Install <strong>Docker Desktop</strong> (with WSL 2) so workspaces launch real isolated Linux desktops with private storage.</li>
+        </ol>
+      </article>
+
+      <article class="stage-card">
+        <div class="stage-head">
+          <span class="stage-title">Stage 2 · Access over the internet (no VPN)</span>
+          <span class="pill pill-blue">Recommended</span>
+        </div>
+        <p>Avoid VPN apps on Android phones — always-on VPN encryption increases battery drain and phone heat. Use a free <strong>Cloudflare Tunnel</strong> on the host laptop instead:</p>
+        <pre><code>winget install --id Cloudflare.cloudflared
+cloudflared tunnel --url http://localhost:8080</code></pre>
+        <ol>
+          <li>Copy the generated <code>https://*.trycloudflare.com</code> address (or attach your own custom domain for a permanent URL).</li>
+          <li>Paste that <code>https://</code> address on the <a href="/connect">Connect</a> page from any phone on Wi-Fi or 4G/5G.</li>
+        </ol>
+      </article>
+
+      <article class="stage-card">
+        <div class="stage-head">
+          <span class="stage-title">Stage 3 · Enable real email OTP verification</span>
+          <span class="pill pill-blue">Optional upgrade</span>
+        </div>
+        <p>PocketCloud verifies signups with a hashed 6-digit OTP (10-minute expiry, 5-attempt limit, 30-second cooldown). Set a free <strong>Resend</strong> API key before starting the host agent:</p>
+        <pre><code>$env:RESEND_API_KEY="re_your_api_key"
+$env:FROM_EMAIL="PocketCloud &lt;verify@yourdomain.com&gt;"
+node server.js</code></pre>
+        <div class="notice">Never commit API keys to GitHub or paste them into public chats. Always store them as environment variables.</div>
+      </article>
+
+      <article class="stage-card">
+        <div class="stage-head">
+          <span class="stage-title">Stage 4 · Scale to multiple hosts &amp; cloud DB</span>
+          <span class="pill pill-gray">Future upgrade</span>
+        </div>
+        <ul>
+          <li>Move user accounts, sessions, and host registries from local JSON files to <strong>Neon Postgres</strong> and <strong>Upstash Redis</strong> (for distributed rate limiting and OTP expiry).</li>
+          <li>Keep the <code>/api/health</code> endpoint and versioned JSON responses so web clients and mobile apps stay backwards-compatible.</li>
+          <li>Add WebRTC or Sunshine/Moonlight streaming when you need 60 FPS video or gaming support.</li>
+        </ul>
+      </article>
+
+      <article class="stage-card">
+        <div class="stage-head">
+          <span class="stage-title">Stage 5 · Publish on Google Play Store</span>
+          <span class="pill pill-gray">Future upgrade</span>
+        </div>
+        <ol>
+          <li>Attach a custom <code>https://</code> domain to your Vercel deployment and host API.</li>
+          <li>Wrap the HTTPS web portal with <strong>Capacitor</strong> in Android Studio to produce a signed <code>.aab</code> bundle.</li>
+          <li>Use the built-in <a href="/privacy">Privacy Policy</a> URL and your <code>512×512</code> icon in Google Play Console.</li>
+        </ol>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <span>PocketCloud Architecture Docs · v1.0</span>
+      <a href="/privacy">Privacy Policy</a>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f1115" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>PocketCloud — Workspace</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+</head>
+<body>
+  <div id="clientHome" class="container" style="max-width: 780px;">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a class="pc-logo" href="/client">
+          <svg class="pc-logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <rect class="logo-layer-back" x="6" y="25" width="36" height="14" rx="5" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+            <rect class="logo-layer-mid" x="10" y="16" width="28" height="14" rx="5" fill="#1d4ed8"/>
+            <rect class="logo-layer-front" x="14" y="8" width="20" height="12" rx="4" fill="#60a5fa"/>
+          </svg>
+          <span class="pc-logo-text">PocketCloud</span>
+        </a>
+      </div>
+      <div class="topbar-actions">
+        <span class="user-pill" id="clientUserName">--</span>
+        <a href="/" id="adminLink" class="btn btn-sm" style="display: none;">Host dashboard</a>
+        <button id="installAppBtn" class="btn btn-sm" style="display: none;">Install app</button>
+        <button id="clientLogoutBtn" class="btn btn-sm">Sign out</button>
+      </div>
+    </header>
+
+    <section class="stat-card" style="margin-bottom: 20px;">
+      <h2 style="font-size: 16px; margin-bottom: 4px;">Open a workspace</h2>
+      <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 14px;">Enter a 6-character code to link a workspace to your account. No VPN required.</p>
+      <form id="pairForm" style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <input
+          id="codeInput"
+          class="code-input"
+          type="text"
+          maxlength="6"
+          placeholder="ABC123"
+          autocomplete="off"
+          autocapitalize="characters"
+          style="flex: 1; min-width: 180px;"
+          required
+        />
+        <button id="connectBtn" type="submit" class="btn btn-primary" style="padding: 12px 20px;">Connect</button>
+      </form>
+      <div id="pairError" class="error-msg"></div>
+    </section>
+
+    <div class="section-head">
+      <h2>My workspaces</h2>
+    </div>
+
+    <section id="myPcsGrid" class="pcs-grid"></section>
+    <div id="myEmpty" class="empty-state" style="display: none;">
+      <h3>No workspaces linked yet</h3>
+      <p>Enter a workspace code above to connect your private desktop.</p>
+    </div>
+
+    <footer class="page-footer">
+      <span>Isolated storage — your data stays private.</span>
+      <span><a href="/privacy">Privacy Policy</a></span>
+    </footer>
+  </div>
+
+  <!-- Active Session Shell -->
+  <section id="sessionShell" class="session-shell hidden">
+    <header class="session-bar">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span class="pill pill-green" id="sessionStatus"><span class="pill-dot"></span>Connected</span>
+        <strong id="sessionName" style="font-size: 13.5px;">Workspace</strong>
+      </div>
+      <div style="display: flex; gap: 6px;">
+        <button id="fullscreenBtn" class="btn btn-sm">Fullscreen</button>
+        <button id="disconnectBtn" class="btn btn-sm btn-danger">Close</button>
+      </div>
+    </header>
+
+    <iframe id="desktopFrame" class="session-frame" style="display: none;" allow="clipboard-read; clipboard-write; fullscreen"></iframe>
+
+    <div id="previewWrap" class="preview-wrap" style="display: none;">
+      <div class="preview-card">
+        <h2 style="font-size: 19px; margin-bottom: 6px;">Workspace ready</h2>
+        <p id="previewSubtitle" style="font-size: 13px; color: var(--text-secondary); margin-bottom: 18px;">
+          Connected securely with low-power polling so your phone stays cool.
+        </p>
+        <div class="stats-grid" style="margin-bottom: 16px;">
+          <div class="stat-card">
+            <div class="stat-label">Resources</div>
+            <div class="stat-value" id="assignedSpecs" style="font-size: 16px;">--</div>
+            <div class="stat-sub" id="assignedOs">--</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Host CPU</div>
+            <div class="stat-value" id="liveCpu">--%</div>
+            <div class="meter"><div class="meter-fill" id="liveCpuBar" style="width: 0%"></div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Host RAM</div>
+            <div class="stat-value" id="liveRam">--%</div>
+            <div class="meter"><div class="meter-fill" id="liveRamBar" style="width: 0%"></div></div>
+          </div>
+        </div>
+        <div class="notice warn" style="margin-bottom: 0;">
+          <span><strong>Preview mode:</strong> Start Docker Desktop on the host laptop to display the full interactive Linux desktop here.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="/client.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f1115" />
+  <meta name="description" content="Share compute, not personal files. Connect any phone or browser to your own isolated desktop workspace with no VPN required." />
+  <title>PocketCloud — Private Cloud Workspaces</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <a class="pc-logo" href="/">
+        <svg class="pc-logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect class="logo-layer-back" x="6" y="25" width="36" height="14" rx="5" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+          <rect class="logo-layer-mid" x="10" y="16" width="28" height="14" rx="5" fill="#1d4ed8"/>
+          <rect class="logo-layer-front" x="14" y="8" width="20" height="12" rx="4" fill="#60a5fa"/>
+        </svg>
+        <span class="pc-logo-text">PocketCloud</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link active" href="/">Overview</a>
+        <a class="nav-link" href="/connect">Connect</a>
+        <a class="nav-link" href="/setup">Setup &amp; Upgrades</a>
+        <a class="nav-link" href="/privacy">Privacy</a>
+      </div>
+    </nav>
+
+    <main>
+      <section class="hero">
+        <span class="eyebrow">Version 1.0 · Web Portal</span>
+        <h1>Share compute, not your personal files.</h1>
+        <p>PocketCloud turns a Windows laptop into a private host for lightweight, isolated desktop workspaces. Open yours from any phone or browser — no VPN app required.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/connect">Connect to a host</a>
+          <a class="btn" href="/setup">Host setup &amp; upgrade guide</a>
+        </div>
+      </section>
+
+      <section class="grid-3">
+        <article class="card">
+          <h3>Isolated private storage</h3>
+          <p>Each workspace gets its own locked storage volume and resource limit. Host files and other users' data are never mounted or shared.</p>
+        </article>
+        <article class="card">
+          <h3>Cool on mobile, no VPN</h3>
+          <p>Works directly in Chrome with lightweight markup and low-power polling — avoiding the battery drain and heat of always-on VPN tunnels.</p>
+        </article>
+        <article class="card">
+          <h3>Built to grow</h3>
+          <p>Start locally with one laptop today, add Cloudflare Tunnel for HTTPS, plug in Resend for email OTP, and package for Google Play when ready.</p>
+        </article>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">How it fits together</h2>
+        <p class="section-sub">Your browser portal stays fast and globally reachable on Vercel, while your Windows host handles compute privately.</p>
+        <div class="card">
+          <pre><code>Android Phone / Browser  ──HTTPS──▶  PocketCloud Web Portal (Vercel)
+                                              │
+                                    Direct link / code
+                                              ▼
+                                 Windows Host Agent (server.js)
+                                   ├── Email OTP Auth (scrypt)
+                                   ├── Workspace 1 (isolated volume)
+                                   └── Workspace 2 (isolated volume)</code></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>PocketCloud</span>
+      <div style="display: flex; gap: 14px;">
+        <a href="/connect">Connect</a>
+        <a href="/setup">Setup Guide</a>
+        <a href="/privacy">Privacy Policy</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>

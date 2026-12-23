@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f1115" />
+  <title>Sign in — PocketCloud</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+</head>
+<body>
+  <main class="auth-page">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <svg class="pc-logo-mark lg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect class="logo-layer-back" x="6" y="25" width="36" height="14" rx="5" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+          <rect class="logo-layer-mid" x="10" y="16" width="28" height="14" rx="5" fill="#1d4ed8"/>
+          <rect class="logo-layer-front" x="14" y="8" width="20" height="12" rx="4" fill="#60a5fa"/>
+        </svg>
+        <h1>PocketCloud</h1>
+        <p id="authSubtitle">Sign in to open your private workspace</p>
+      </div>
+
+      <!-- Sign in / Create account view -->
+      <div id="credentialsView">
+        <div class="auth-tabs" role="tablist">
+          <button id="tabLogin" class="auth-tab active" type="button">Sign in</button>
+          <button id="tabRegister" class="auth-tab" type="button">Create account</button>
+        </div>
+
+        <form id="authForm">
+          <div class="field" id="nameField" style="display: none;">
+            <label for="nameInput">Full name</label>
+            <input id="nameInput" type="text" placeholder="Your name" autocomplete="name" />
+          </div>
+
+          <div class="field">
+            <label for="emailInput">Email address</label>
+            <input id="emailInput" type="email" placeholder="you@example.com" autocomplete="email" required />
+          </div>
+
+          <div class="field">
+            <label for="passwordInput">Password</label>
+            <input id="passwordInput" type="password" placeholder="At least 8 characters" autocomplete="current-password" required />
+          </div>
+
+          <button id="submitBtn" type="submit" class="btn btn-primary btn-block">Sign in</button>
+          <div id="authError" class="error-msg"></div>
+        </form>
+      </div>
+
+      <!-- Email OTP verification view -->
+      <div id="verifyView" style="display: none;">
+        <p id="verifyNotice" class="notice" style="margin-bottom: 16px; display: block; font-size: 12.5px;"></p>
+
+        <form id="verifyForm">
+          <div class="field">
+            <label for="otpInput">6-digit code</label>
+            <input
+              id="otpInput"
+              class="code-input"
+              type="text"
+              inputmode="numeric"
+              maxlength="6"
+              placeholder="000000"
+              autocomplete="one-time-code"
+              required
+            />
+          </div>
+
+          <button id="verifyBtn" type="submit" class="btn btn-primary btn-block">Verify email</button>
+          <div id="verifyError" class="error-msg"></div>
+        </form>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px; gap: 8px;">
+          <button id="backToLoginBtn" type="button" class="btn btn-sm">Back</button>
+          <button id="resendOtpBtn" type="button" class="btn btn-sm">Resend code</button>
+        </div>
+      </div>
+
+      <div class="auth-footer">
+        <p>Your files stay inside your own isolated container. <a href="/privacy">Privacy Policy</a></p>
+      </div>
+    </div>
+  </main>
+
+  <script src="/login.js"></script>
+</body>
+</html>

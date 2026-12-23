@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f1115" />
+  <title>Connect — PocketCloud</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+</head>
+<body>
+  <div class="container container-narrow">
+    <nav class="nav">
+      <a class="pc-logo" href="/">
+        <svg class="pc-logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect class="logo-layer-back" x="6" y="25" width="36" height="14" rx="5" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+          <rect class="logo-layer-mid" x="10" y="16" width="28" height="14" rx="5" fill="#1d4ed8"/>
+          <rect class="logo-layer-front" x="14" y="8" width="20" height="12" rx="4" fill="#60a5fa"/>
+        </svg>
+        <span class="pc-logo-text">PocketCloud</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="/">Overview</a>
+        <a class="nav-link active" href="/connect">Connect</a>
+        <a class="nav-link" href="/setup">Setup &amp; Upgrades</a>
+        <a class="nav-link" href="/privacy">Privacy</a>
+      </div>
+    </nav>
+
+    <main>
+      <div class="card">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 6px;">
+          <h1 style="font-size: 20px; font-weight: 650; letter-spacing: -0.02em;">Connect to your host</h1>
+          <button id="installBtn" class="btn btn-sm" type="button" style="display: none;">Install app</button>
+        </div>
+        <p style="margin-bottom: 18px;">Enter the address of your PocketCloud Windows host (no VPN required). Your saved host stays only in this browser.</p>
+
+        <form id="connectForm">
+          <div class="field">
+            <label for="hostInput">Host server address</label>
+            <input
+              id="hostInput"
+              type="text"
+              placeholder="https://cloud.example.com or http://10.15.50.200:8080"
+              autocomplete="url"
+              required
+            />
+            <div class="field-hint">Use <code>https://</code> for internet access (Cloudflare Tunnel) or your local Wi-Fi IP at home.</div>
+          </div>
+
+          <div class="field">
+            <label for="codeInput">Workspace code (optional)</label>
+            <input
+              id="codeInput"
+              type="text"
+              maxlength="6"
+              placeholder="ABC123"
+              autocomplete="off"
+              autocapitalize="characters"
+            />
+            <div class="field-hint">If entered, you'll be taken straight to that workspace after signing in.</div>
+          </div>
+
+          <button id="openBtn" class="btn btn-primary btn-block" type="submit">Open PocketCloud Host</button>
+        </form>
+
+        <div id="statusBox" class="notice" style="display: none;"></div>
+      </div>
+
+      <section id="savedSection" class="section" style="display: none; margin-top: 24px;">
+        <h2 class="section-title" style="font-size: 15px;">Saved hosts on this device</h2>
+        <div id="savedList"></div>
+      </section>
+
+      <section class="section" style="margin-top: 24px;">
+        <div class="card">
+          <h3>Don't have a host running yet?</h3>
+          <p style="margin-bottom: 12px;">Follow the step-by-step guide to start PocketCloud on your Windows laptop, expose it over HTTPS with no VPN, and enable real email verification.</p>
+          <a class="btn btn-sm" href="/setup">Open setup guide</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>PocketCloud Web Portal</span>
+      <a href="/privacy">Privacy Policy</a>
+    </footer>
+  </div>
+
+  <script src="/connect.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
