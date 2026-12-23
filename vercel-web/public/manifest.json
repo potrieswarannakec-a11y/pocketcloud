@@ -2,12 +2,12 @@
   "id": "/",
   "name": "PocketCloud",
   "short_name": "PocketCloud",
-  "description": "Access your private self-hosted cloud workspaces from any browser or phone.",
+  "description": "Turn your computer into a private cloud workspace. Connect from any phone or browser with no VPN required.",
   "start_url": "/connect",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0f1115",
-  "theme_color": "#0f1115",
+  "background_color": "#ffffff",
+  "theme_color": "#1a73e8",
   "orientation": "any",
   "icons": [
     {

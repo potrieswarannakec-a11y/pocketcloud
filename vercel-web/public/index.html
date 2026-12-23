@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f1115" />
-  <meta name="description" content="Share compute, not personal files. Connect any phone or browser to your own isolated desktop workspace with no VPN required." />
+  <meta name="theme-color" content="#1a73e8" />
+  <meta name="description" content="Turn your laptop into a private cloud workspace. Share CPU and memory safely with isolated storage — no VPN app required." />
   <title>PocketCloud — Private Cloud Workspaces</title>
   <link rel="stylesheet" href="/styles.css" />
   <link rel="manifest" href="/manifest.json" />
@@ -12,75 +12,225 @@
   <link rel="apple-touch-icon" href="/icon-192.png" />
 </head>
 <body>
-  <div class="container">
-    <nav class="nav">
-      <a class="pc-logo" href="/">
-        <svg class="pc-logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <rect class="logo-layer-back" x="6" y="25" width="36" height="14" rx="5" fill="#1e293b" stroke="#475569" stroke-width="2"/>
-          <rect class="logo-layer-mid" x="10" y="16" width="28" height="14" rx="5" fill="#1d4ed8"/>
-          <rect class="logo-layer-front" x="14" y="8" width="20" height="12" rx="4" fill="#60a5fa"/>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect class="logo-layer-back" x="6" y="25" width="36" height="14" rx="5" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2"/>
+          <rect class="logo-layer-mid" x="10" y="16" width="28" height="14" rx="5" fill="#1a73e8"/>
+          <rect class="logo-layer-front" x="14" y="8" width="20" height="12" rx="4" fill="#34a853"/>
         </svg>
-        <span class="pc-logo-text">PocketCloud</span>
+        <span class="brand-name">PocketCloud</span>
       </a>
-      <div class="nav-links">
+      <nav class="nav" aria-label="Primary">
         <a class="nav-link active" href="/">Overview</a>
-        <a class="nav-link" href="/connect">Connect</a>
-        <a class="nav-link" href="/setup">Setup &amp; Upgrades</a>
-        <a class="nav-link" href="/privacy">Privacy</a>
+        <a class="nav-link" href="/#features">Features</a>
+        <a class="nav-link" href="/connect">Connect &amp; Host</a>
+        <a class="nav-link" href="/setup">Setup Guide</a>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-primary btn-sm" href="/connect">Open Portal</a>
       </div>
-    </nav>
+    </div>
+  </header>
 
-    <main>
-      <section class="hero">
-        <span class="eyebrow">Version 1.0 · Web Portal</span>
-        <h1>Share compute, not your personal files.</h1>
-        <p>PocketCloud turns a Windows laptop into a private host for lightweight, isolated desktop workspaces. Open yours from any phone or browser — no VPN app required.</p>
+  <main>
+    <section class="container">
+      <div class="hero">
+        <span class="hero-badge">Private Cloud · No VPN Required</span>
+        <h1>Turn your laptop into a private cloud workspace</h1>
+        <p>Share spare CPU and memory with phones and browsers anywhere. Every workspace stays isolated with its own private storage — your personal laptop files are never shared.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="/connect">Connect to a host</a>
-          <a class="btn" href="/setup">Host setup &amp; upgrade guide</a>
+          <a class="btn btn-primary" href="/connect">Connect to a workspace</a>
+          <a class="btn" href="/setup">Host your computer</a>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="grid-3">
-        <article class="card">
-          <h3>Isolated private storage</h3>
-          <p>Each workspace gets its own locked storage volume and resource limit. Host files and other users' data are never mounted or shared.</p>
-        </article>
-        <article class="card">
-          <h3>Cool on mobile, no VPN</h3>
-          <p>Works directly in Chrome with lightweight markup and low-power polling — avoiding the battery drain and heat of always-on VPN tunnels.</p>
-        </article>
-        <article class="card">
-          <h3>Built to grow</h3>
-          <p>Start locally with one laptop today, add Cloudflare Tunnel for HTTPS, plug in Resend for email OTP, and package for Google Play when ready.</p>
-        </article>
-      </section>
-
-      <section class="section">
-        <h2 class="section-title">How it fits together</h2>
-        <p class="section-sub">Your browser portal stays fast and globally reachable on Vercel, while your Windows host handles compute privately.</p>
-        <div class="card">
-          <pre><code>Android Phone / Browser  ──HTTPS──▶  PocketCloud Web Portal (Vercel)
-                                              │
-                                    Direct link / code
-                                              ▼
-                                 Windows Host Agent (server.js)
-                                   ├── Email OTP Auth (scrypt)
-                                   ├── Workspace 1 (isolated volume)
-                                   └── Workspace 2 (isolated volume)</code></pre>
+    <section class="section section-subtle">
+      <div class="container">
+        <div class="section-head">
+          <h2>Built for both sides of your cloud</h2>
+          <p>Use one clean platform whether you are opening a workspace from an Android phone or hosting workspaces on your Windows laptop.</p>
         </div>
-      </section>
-    </main>
 
-    <footer class="footer">
-      <span>PocketCloud</span>
-      <div style="display: flex; gap: 14px;">
-        <a href="/connect">Connect</a>
+        <div class="split-grid">
+          <article class="split-card">
+            <div class="split-card-top">
+              <span class="split-label label-blue">For Clients</span>
+              <h3>Connect from any phone or browser</h3>
+              <p>Open a desktop workspace directly in Chrome with zero VPN apps, keeping your phone cool and battery life healthy.</p>
+              <ul class="check-list">
+                <li>
+                  <span class="check-dot check-blue">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>Join instantly with a host link or 6-character code</span>
+                </li>
+                <li>
+                  <span class="check-dot check-blue">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>Save your trusted host URLs locally in your browser</span>
+                </li>
+                <li>
+                  <span class="check-dot check-blue">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>Install as a full-screen Android app (PWA)</span>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <a class="btn btn-primary" href="/connect">Connect now</a>
+            </div>
+          </article>
+
+          <article class="split-card">
+            <div class="split-card-top">
+              <span class="split-label label-green">For Hosts</span>
+              <h3>Host workspaces on your Windows PC</h3>
+              <p>Slice your laptop's performance into separate, locked Linux workspaces while keeping your personal data completely unreachable.</p>
+              <ul class="check-list">
+                <li>
+                  <span class="check-dot check-green">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>Per-client Docker volumes with zero host folder mounts</span>
+                </li>
+                <li>
+                  <span class="check-dot check-green">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>Salted scrypt login, HttpOnly cookies, and 6-digit email OTP</span>
+                </li>
+                <li>
+                  <span class="check-dot check-green">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>Custom CPU &amp; memory limits with one-click start/stop</span>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <a class="btn" href="/setup">Set up a Windows host</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Key features</h2>
+          <p>Simple to run today, designed cleanly so you can upgrade to custom domains, cloud databases, and Google Play later.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="icon-box icon-blue">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3>Isolated storage</h3>
+            <p>Each workspace gets its own dedicated storage volume. Users never see the host's personal files or each other's data.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-box icon-green">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Email OTP security</h3>
+            <p>New accounts verify with a hashed 6-digit code, 10-minute expiry, attempt limits, and cooldown protection.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-box icon-amber">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <h3>No VPN, cooler phone</h3>
+            <p>Connect over direct Wi-Fi or HTTPS Cloudflare Tunnel without running heavy background VPN encryption on Android.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-box icon-red">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            <h3>Mobile-ready PWA</h3>
+            <p>Clean responsive UI with app icons and offline caching so you can install PocketCloud right from Chrome on Android.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-box icon-blue">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3>Resource limits</h3>
+            <p>Assign exact CPU cores and RAM per workspace so multiple phones can share one computer smoothly without freezes.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-box icon-green">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3>Upgradeable design</h3>
+            <p>Clean separation between the Vercel web portal and your local host agent makes future DB and Play Store upgrades painless.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-subtle">
+      <div class="container">
+        <div class="section-head">
+          <h2>How it works</h2>
+          <p>Three simple steps from laptop to private cloud workspace.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Start your host</h3>
+            <p>Run the lightweight Windows Host Agent on your laptop and create your Host Admin account with email verification.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Create a workspace</h3>
+            <p>Choose CPU, memory, and Linux desktop preset. PocketCloud creates a private volume and a 6-character access code.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Open anywhere</h3>
+            <p>Open the Connect portal on any phone or browser, enter your host link and code, and launch your workspace securely.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <h2>Ready to launch your workspace?</h2>
+          <p>Connect to a running host or follow the step-by-step guide to start hosting on Windows.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/connect">Open Connect &amp; Host Portal</a>
+            <a class="btn" href="https://github.com/potrieswarannakec-a11y/pocketcloud" target="_blank" rel="noopener">View on GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>PocketCloud · Version 1.0</span>
+      <div class="footer-links">
+        <a href="/connect">Connect &amp; Host</a>
         <a href="/setup">Setup Guide</a>
         <a href="/privacy">Privacy Policy</a>
+        <a href="https://github.com/potrieswarannakec-a11y/pocketcloud" target="_blank" rel="noopener">GitHub</a>
       </div>
-    </footer>
-  </div>
+    </div>
+  </footer>
 
   <script>
     if ('serviceWorker' in navigator) {

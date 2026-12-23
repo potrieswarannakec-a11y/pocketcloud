@@ -78,7 +78,7 @@ function renderSavedHosts() {
     openLink.textContent = 'Open';
 
     const delBtn = document.createElement('button');
-    delBtn.className = 'btn btn-sm';
+    delBtn.className = 'btn btn-sm btn-text';
     delBtn.type = 'button';
     delBtn.textContent = 'Remove';
     delBtn.addEventListener('click', () => removeHost(origin));
@@ -102,7 +102,6 @@ connectForm.addEventListener('submit', (e) => {
     showNotice('err', 'Please enter a valid host address, such as https://cloud.example.com or http://10.15.50.200:8080.');
     return;
   }
-
   saveHost(origin);
   renderSavedHosts();
 
@@ -115,16 +114,27 @@ connectForm.addEventListener('submit', (e) => {
   window.location.href = target;
 });
 
-// Pre-fill from query string if provided (?host=...&code=...)
-const params = new URLSearchParams(window.location.search);
-if (params.get('host')) {
-  hostInput.value = params.get('host');
-}
-if (params.get('code')) {
-  codeInput.value = params.get('code').toUpperCase().slice(0, 6);
-}
+// Copy code snippets cleanly
+document.querySelectorAll('button[data-copy-target]').forEach((btn) => {
+  btn.addEventListener('click', async () => {
+    const el = document.getElementById(btn.dataset.copyTarget);
+    if (!el) return;
+    try {
+      await navigator.clipboard.writeText(el.textContent.trim());
+      btn.textContent = 'Copied';
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
+    } catch {
+      btn.textContent = 'Select text';
+    }
+  });
+});
 
-// PWA install prompt
+// Pre-fill from query string
+const params = new URLSearchParams(window.location.search);
+if (params.get('host')) hostInput.value = params.get('host');
+if (params.get('code')) codeInput.value = params.get('code').toUpperCase().slice(0, 6);
+
+// Native PWA Install button
 let deferredPrompt = null;
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
