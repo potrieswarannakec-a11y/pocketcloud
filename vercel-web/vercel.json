@@ -2,6 +2,9 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    { "source": "/downloads/pocketcloud.zip", "destination": "/api/download" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -22,6 +25,14 @@
       "source": "/(icon-192\\.png|icon-512\\.png)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=86400, immutable" }
+      ]
+    },
+    {
+      "source": "/downloads/pocketcloud\\.zip",
+      "headers": [
+        { "key": "Content-Type", "value": "application/zip" },
+        { "key": "Content-Disposition", "value": "attachment; filename=\"pocketcloud.zip\"" },
+        { "key": "Cache-Control", "value": "public, max-age=300" }
       ]
     }
   ]

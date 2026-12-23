@@ -60,7 +60,7 @@
           The goal behind PocketCloud is simple: help students and everyday users turn an existing Windows laptop into a private cloud host so old Android phones and browsers can run isolated desktop workspaces — without VPN apps or sharing personal files.
         </p>
 
-        <div style="background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+        <div style="background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px;">
           <div>
             <div style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-tertiary); margin-bottom: 2px;">Contact Email</div>
             <a href="mailto:potrieswarannakec@gmail.com" style="font-size: 15.5px; font-weight: 600; color: var(--blue); text-decoration: none; word-break: break-all;">potrieswarannakec@gmail.com</a>
@@ -68,6 +68,16 @@
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
             <a class="btn btn-primary btn-sm" href="mailto:potrieswarannakec@gmail.com">Send Email</a>
             <button id="copyEmailBtn" class="btn btn-sm" type="button">Copy Email</button>
+          </div>
+        </div>
+
+        <div style="background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+          <div>
+            <div style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-tertiary); margin-bottom: 2px;">GitHub ID</div>
+            <a href="https://github.com/potrieswarannakec-a11y" target="_blank" rel="noopener" style="font-size: 15.5px; font-weight: 600; color: var(--blue); text-decoration: none; word-break: break-all;">potrieswarannakec-a11y</a>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button id="copyGithubBtn" class="btn btn-sm" type="button">Copy GitHub ID</button>
           </div>
         </div>
       </section>
@@ -81,10 +91,10 @@
         </article>
 
         <article class="card" style="padding: 22px;">
-          <span class="split-label label-amber">Open Source</span>
+          <span class="split-label label-amber">Direct Download</span>
           <h2 style="font-size: 17px; font-weight: 600; margin-bottom: 6px;">Built to grow</h2>
-          <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 12px;">Explore the source code, suggest ideas, or run your own host directly from GitHub.</p>
-          <a class="btn btn-sm" href="https://github.com/potrieswarannakec-a11y/pocketcloud" target="_blank" rel="noopener">View on GitHub</a>
+          <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 12px;">Download the Windows Host package directly from this website — no extra account or redirects needed.</p>
+          <a class="btn btn-sm" href="/downloads/pocketcloud.zip" download="pocketcloud.zip">Download Host (.zip)</a>
         </article>
       </section>
 
@@ -122,6 +132,18 @@
           setTimeout(() => { copyBtn.textContent = 'Copy Email'; }, 1800);
         } catch {
           copyBtn.textContent = 'potrieswarannakec@gmail.com';
+        }
+      });
+    }
+    const copyGhBtn = document.getElementById('copyGithubBtn');
+    if (copyGhBtn) {
+      copyGhBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText('potrieswarannakec-a11y');
+          copyGhBtn.textContent = 'Copied';
+          setTimeout(() => { copyGhBtn.textContent = 'Copy GitHub ID'; }, 1800);
+        } catch {
+          copyGhBtn.textContent = 'potrieswarannakec-a11y';
         }
       });
     }
