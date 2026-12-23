@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1a73e8" />
+  <meta name="description" content="About PocketCloud — Created by Dark Crown from Kongu Engineering College." />
+  <title>About Us — PocketCloud</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect class="logo-layer-back" x="6" y="25" width="36" height="14" rx="5" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2"/>
+          <rect class="logo-layer-mid" x="10" y="16" width="28" height="14" rx="5" fill="#1a73e8"/>
+          <rect class="logo-layer-front" x="14" y="8" width="20" height="12" rx="4" fill="#34a853"/>
+        </svg>
+        <span class="brand-name">PocketCloud</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a class="nav-link" href="/">Overview</a>
+        <a class="nav-link" href="/#features">Features</a>
+        <a class="nav-link" href="/connect">Connect &amp; Host</a>
+        <a class="nav-link" href="/setup">Setup Guide</a>
+        <a class="nav-link active" href="/about">About</a>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-primary btn-sm" href="/connect">Open Portal</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container-narrow">
+      <div style="text-align: center; margin-bottom: 30px;">
+        <span class="split-label label-blue">About Us</span>
+        <h1 style="font-size: clamp(28px, 4.5vw, 40px); font-weight: 600; letter-spacing: -0.025em; margin-bottom: 10px;">About PocketCloud</h1>
+        <p style="font-size: 16px; color: var(--text-secondary); max-width: 580px; margin: 0 auto;">Making personal cloud computing simple, safe, and accessible for everyone.</p>
+      </div>
+
+      <!-- Creator Card -->
+      <section class="card" style="padding: 32px; margin-bottom: 20px;">
+        <div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 18px;">
+          <div style="width: 64px; height: 64px; border-radius: 50%; background: var(--blue-soft); border: 2px solid #c2d7fa; color: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; flex-shrink: 0;">DC</div>
+          <div>
+            <div style="font-size: 22px; font-weight: 600; letter-spacing: -0.02em; color: var(--text);">Dark Crown</div>
+            <div style="font-size: 14.5px; color: var(--text-secondary);">Kongu Engineering College</div>
+          </div>
+        </div>
+
+        <p style="font-size: 15px; color: var(--text); margin-bottom: 12px;">
+          This page and the PocketCloud platform were created by <strong>Dark Crown</strong> from <strong>Kongu Engineering College</strong>.
+        </p>
+        <p style="font-size: 14.5px; color: var(--text-secondary); margin-bottom: 22px;">
+          The goal behind PocketCloud is simple: help students and everyday users turn an existing Windows laptop into a private cloud host so old Android phones and browsers can run isolated desktop workspaces — without VPN apps or sharing personal files.
+        </p>
+
+        <div style="background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+          <div>
+            <div style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-tertiary); margin-bottom: 2px;">Contact Email</div>
+            <a href="mailto:potrieswarannakec@gmail.com" style="font-size: 15.5px; font-weight: 600; color: var(--blue); text-decoration: none; word-break: break-all;">potrieswarannakec@gmail.com</a>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <a class="btn btn-primary btn-sm" href="mailto:potrieswarannakec@gmail.com">Send Email</a>
+            <button id="copyEmailBtn" class="btn btn-sm" type="button">Copy Email</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- What We Built Grid -->
+      <section class="split-grid" style="margin-bottom: 24px;">
+        <article class="card" style="padding: 22px;">
+          <span class="split-label label-green">Privacy First</span>
+          <h2 style="font-size: 17px; font-weight: 600; margin-bottom: 6px;">Share compute, not data</h2>
+          <p style="font-size: 14px; color: var(--text-secondary);">Host files stay locked away. Every workspace runs inside its own isolated storage box with custom CPU and memory limits.</p>
+        </article>
+
+        <article class="card" style="padding: 22px;">
+          <span class="split-label label-amber">Open Source</span>
+          <h2 style="font-size: 17px; font-weight: 600; margin-bottom: 6px;">Built to grow</h2>
+          <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 12px;">Explore the source code, suggest ideas, or run your own host directly from GitHub.</p>
+          <a class="btn btn-sm" href="https://github.com/potrieswarannakec-a11y/pocketcloud" target="_blank" rel="noopener">View on GitHub</a>
+        </article>
+      </section>
+
+      <div class="cta-band" style="padding: 28px 24px;">
+        <h2 style="font-size: 20px;">Have feedback or an idea?</h2>
+        <p style="font-size: 14px; margin-bottom: 16px;">Reach out anytime at <strong>potrieswarannakec@gmail.com</strong>.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-sm" href="/connect">Open Connect &amp; Host</a>
+          <a class="btn btn-sm" href="/setup">Watch Easy Guide</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>PocketCloud · Created by Dark Crown, Kongu Engineering College</span>
+      <div class="footer-links">
+        <a href="/">Overview</a>
+        <a href="/connect">Connect &amp; Host</a>
+        <a href="/setup">Setup Guide</a>
+        <a href="/about">About</a>
+        <a href="/privacy">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const copyBtn = document.getElementById('copyEmailBtn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText('potrieswarannakec@gmail.com');
+          copyBtn.textContent = 'Copied';
+          setTimeout(() => { copyBtn.textContent = 'Copy Email'; }, 1800);
+        } catch {
+          copyBtn.textContent = 'potrieswarannakec@gmail.com';
+        }
+      });
+    }
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>

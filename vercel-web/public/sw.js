@@ -1,8 +1,9 @@
-const CACHE_NAME = 'pocketcloud-web-v3';
+const CACHE_NAME = 'pocketcloud-web-v4';
 const APP_SHELL = [
   '/',
   '/connect',
   '/setup',
+  '/about',
   '/privacy',
   '/styles.css',
   '/connect.js',
