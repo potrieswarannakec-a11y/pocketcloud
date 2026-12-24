@@ -9,7 +9,7 @@ const installBtn = document.getElementById('installBtn');
 
 function normalizeHostUrl(raw) {
   let value = String(raw || '').trim();
-  if (!value) return null;
+  if (!value || /\s/.test(value)) return null;
   if (!/^https?:\/\//i.test(value)) {
     const looksLocal = /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(value);
     value = (looksLocal ? 'http://' : 'https://') + value;
@@ -17,7 +17,13 @@ function normalizeHostUrl(raw) {
   try {
     const parsed = new URL(value);
     if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
-    if (!parsed.hostname) return null;
+    const host = parsed.hostname;
+    if (!host) return null;
+    const isIpv4 = /^(\d{1,3}\.){3}\d{1,3}$/.test(host) && host.split('.').every((n) => Number(n) >= 0 && Number(n) <= 255);
+    const isIpv6 = host.startsWith('[') && host.endsWith(']');
+    const isLocalhost = host === 'localhost';
+    const isDomain = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i.test(host);
+    if (!isLocalhost && !isIpv4 && !isIpv6 && !isDomain) return null;
     return parsed.origin;
   } catch {
     return null;

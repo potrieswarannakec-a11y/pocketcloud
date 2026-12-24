@@ -317,6 +317,8 @@ a {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  min-width: 0;
+  max-width: 100%;
   transition: box-shadow 0.16s ease, border-color 0.16s ease;
 }
 
@@ -583,13 +585,16 @@ a {
 .code-wrap {
   position: relative;
   margin: 12px 0;
+  min-width: 0;
+  max-width: 100%;
 }
 
 pre {
   background: #f1f3f4;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 14px 16px;
+  padding: 14px 72px 14px 16px;
+  max-width: 100%;
   overflow-x: auto;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 12.5px;
@@ -743,7 +748,15 @@ pre code {
 
 @media (max-width: 640px) {
   .header-inner {
-    padding: 12px 16px;
+    padding: 10px 14px;
+    gap: 8px;
+  }
+  .nav {
+    gap: 2px;
+  }
+  .nav-link {
+    padding: 6px 10px;
+    font-size: 13px;
   }
   .container,
   .container-narrow {
@@ -759,6 +772,10 @@ pre code {
   .card,
   .stage-card {
     padding: 20px;
+  }
+  pre {
+    padding: 40px 14px 14px 14px;
+    font-size: 12px;
   }
 }
 
@@ -1050,6 +1067,9 @@ details.clean-details .details-body {
   border-top: 1px solid var(--border-light);
   font-size: 14px;
   color: var(--text-secondary);
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 900px) {
